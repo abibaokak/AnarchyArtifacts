@@ -108,6 +108,10 @@ public final class Model {
                 sb.append('\n');
             }
             sb.append("  },\n");
+            if (sphere) {
+                // Как у блока: каждая грань освещается по своей нормали.
+                sb.append("  \"gui_light\": \"side\",\n");
+            }
             sb.append(displayJson(sphere));
             sb.append("  \"elements\": [\n");
             for (int index = 0; index < elements.size(); index++) {
@@ -124,14 +128,17 @@ public final class Model {
 
     private static String displayJson(boolean sphere) {
         if (sphere) {
-            // Обычный блок в руке: те же трансформации, что у ванильного блока.
+            // Кубик 0..16 с выступами до -1..17: берём ванильные трансформации
+            // блока-предмета и чуть уменьшаем, чтобы все выступы влезали в слот
+            // и сфера держалась в руке как обычный блок.
             return "  \"display\": {\n"
-                    + "    \"gui\": {\"rotation\": [30, 225, 0], \"translation\": [0, 0, 0], \"scale\": [0.625, 0.625, 0.625]},\n"
-                    + "    \"ground\": {\"rotation\": [0, 0, 0], \"translation\": [0, 3, 0], \"scale\": [0.25, 0.25, 0.25]},\n"
-                    + "    \"fixed\": {\"rotation\": [0, 0, 0], \"translation\": [0, 0, 0], \"scale\": [0.5, 0.5, 0.5]},\n"
-                    + "    \"thirdperson_righthand\": {\"rotation\": [75, 45, 0], \"translation\": [0, 2.5, 0], \"scale\": [0.375, 0.375, 0.375]},\n"
-                    + "    \"firstperson_righthand\": {\"rotation\": [0, 45, 0], \"translation\": [0, 0, 0], \"scale\": [0.4, 0.4, 0.4]},\n"
-                    + "    \"head\": {\"rotation\": [0, 180, 0], \"translation\": [0, 0, 0], \"scale\": [1, 1, 1]}\n"
+                    + "    \"gui\": {\"rotation\": [30, 225, 0], \"translation\": [0, 0, 0], \"scale\": [0.55, 0.55, 0.55]},\n"
+                    + "    \"ground\": {\"rotation\": [0, 0, 0], \"translation\": [0, 3, 0], \"scale\": [0.22, 0.22, 0.22]},\n"
+                    + "    \"fixed\": {\"rotation\": [0, 0, 0], \"translation\": [0, 0, 0], \"scale\": [0.45, 0.45, 0.45]},\n"
+                    + "    \"thirdperson_righthand\": {\"rotation\": [75, 45, 0], \"translation\": [0, 2.5, 0], \"scale\": [0.33, 0.33, 0.33]},\n"
+                    + "    \"firstperson_righthand\": {\"rotation\": [0, 45, 0], \"translation\": [0, 0, 0], \"scale\": [0.355, 0.355, 0.355]},\n"
+                    + "    \"firstperson_lefthand\": {\"rotation\": [0, 225, 0], \"translation\": [0, 0, 0], \"scale\": [0.355, 0.355, 0.355]},\n"
+                    + "    \"head\": {\"rotation\": [0, 180, 0], \"translation\": [0, 0, 0], \"scale\": [0.89, 0.89, 0.89]}\n"
                     + "  },\n";
         }
         return "  \"display\": {\n"
@@ -158,7 +165,9 @@ public final class Model {
         String texture = NS + ":item/" + spec.id + "_block";
         model.texture("particle", texture);
         model.texture("block", texture);
-        model.add(box(-8, -8, -8, 8, 8, 8, "block"));
+        // 0..16 — как у блока. Item-рендер сам центрирует модель,
+        // поэтому центр куба должен быть в (8, 8, 8), а не в (0, 0, 0).
+        model.add(box(0, 0, 0, 16, 16, 16, "block"));
 
         for (int[] spark : Textures.sparkPixels(spec.key)) {
             for (int mx = 0; mx < 2; mx++) {
@@ -174,19 +183,19 @@ public final class Model {
 
     /** Выпирающий «пиксель» 2×2 на каждой из шести граней куба. */
     private static void addRaisedPixel(ModelDef model, int px, int py) {
-        double a = px - 8;
-        double b = px - 6;
-        double c = py - 8;
-        double d = py - 6;
-        double top = 8 - py;
-        double bottom = 6 - py;
+        double a = px;
+        double b = px + 2;
+        double c = py;
+        double d = py + 2;
+        double bottom = 14 - py;
+        double top = 16 - py;
 
-        model.add(nub(a, 8, c, b, 9, d, px, py));       // вверх
-        model.add(nub(a, -9, c, b, -8, d, px, py));     // вниз
-        model.add(nub(a, bottom, -9, b, top, -8, px, py)); // север
-        model.add(nub(a, bottom, 8, b, top, 9, px, py));   // юг
-        model.add(nub(-9, bottom, a, -8, top, b, px, py)); // запад
-        model.add(nub(8, bottom, a, 9, top, b, px, py));   // восток
+        model.add(nub(a, 16, c, b, 17, d, px, py));         // вверх
+        model.add(nub(a, -1, c, b, 0, d, px, py));          // вниз
+        model.add(nub(a, bottom, -1, b, top, 0, px, py));   // север
+        model.add(nub(a, bottom, 16, b, top, 17, px, py));  // юг
+        model.add(nub(-1, bottom, a, 0, top, b, px, py));   // запад
+        model.add(nub(16, bottom, a, 17, top, b, px, py));  // восток
     }
 
     private static Element nub(double x1, double y1, double z1, double x2, double y2, double z2,
@@ -200,9 +209,10 @@ public final class Model {
         model.texture("core", NS + ":item/end_shard_core");
         model.texture("trim", NS + ":item/end_shard_trim");
         model.texture("glow", NS + ":item/end_shard_glow");
-        model.add(box(-0.9, -4.6, -0.9, 0.9, 4.6, 0.9, "core"));
-        model.add(box(-1.3, 3.8, -1.3, 1.3, 6.2, 1.3, "glow"));
-        model.add(box(-1.1, -6.0, -1.1, 1.1, -4.0, 1.1, "trim"));
+        // Тоже 0..16: центр модели — (8, 8, 8), как требует item-рендер.
+        model.add(box(7.1, 3.4, 7.1, 8.9, 12.6, 8.9, "core"));
+        model.add(box(6.7, 11.8, 6.7, 9.3, 14.2, 9.3, "glow"));
+        model.add(box(6.9, 2.0, 6.9, 9.1, 4.0, 9.1, "trim"));
         return model;
     }
 

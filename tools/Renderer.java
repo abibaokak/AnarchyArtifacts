@@ -39,6 +39,10 @@ public final class Renderer {
         double pitch = Math.toRadians(pitchDegrees);
         double tan = Math.tan(Math.toRadians(17.0)) / zoom;
         Vec camera = Vec.rotateView(new Vec(0, 0, DISTANCE), pitch, yaw);
+        // Модели предметов заданы в пространстве 0..16 (центр ~8,8,8),
+        // поэтому для превью совмещаем центр модели с началом координат.
+        Vec center = modelCenter(holder.model);
+        Vec rayOrigin = camera.add(center);
 
         double[] directions = new double[total * 3];
         for (int y = 0; y < size; y++) {
@@ -55,13 +59,13 @@ public final class Renderer {
 
         Hit hit = new Hit();
         for (Model.Element element : holder.model.elements) {
-            int[] bounds = screenBounds(element, camera, pitch, yaw, tan, size);
+            int[] bounds = screenBounds(element, center, pitch, yaw, tan, size);
             if (bounds == null) {
                 continue;
             }
 
             Vec rotationOrigin = new Vec(element.ox, element.oy, element.oz);
-            Vec localCamera = Vec.rotateAxis(camera.sub(rotationOrigin), element.axis, -element.angle)
+            Vec localCamera = Vec.rotateAxis(rayOrigin.sub(rotationOrigin), element.axis, -element.angle)
                     .add(rotationOrigin);
             double ox = localCamera.x();
             double oy = localCamera.y();
@@ -178,7 +182,28 @@ public final class Renderer {
         return image;
     }
 
-    private static int[] screenBounds(Model.Element element, Vec camera, double pitch, double yaw,
+    private static Vec modelCenter(Model.ModelDef model) {
+        double minX = Double.MAX_VALUE;
+        double minY = Double.MAX_VALUE;
+        double minZ = Double.MAX_VALUE;
+        double maxX = -Double.MAX_VALUE;
+        double maxY = -Double.MAX_VALUE;
+        double maxZ = -Double.MAX_VALUE;
+        for (Model.Element element : model.elements) {
+            minX = Math.min(minX, element.x1);
+            minY = Math.min(minY, element.y1);
+            minZ = Math.min(minZ, element.z1);
+            maxX = Math.max(maxX, element.x2);
+            maxY = Math.max(maxY, element.y2);
+            maxZ = Math.max(maxZ, element.z2);
+        }
+        if (minX > maxX) {
+            return new Vec(8, 8, 8);
+        }
+        return new Vec((minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5);
+    }
+
+    private static int[] screenBounds(Model.Element element, Vec center, double pitch, double yaw,
                                       double tan, int size) {
         double minX = Double.MAX_VALUE;
         double minY = Double.MAX_VALUE;
@@ -189,7 +214,7 @@ public final class Renderer {
             double x = (corner & 1) == 0 ? element.x1 : element.x2;
             double y = (corner & 2) == 0 ? element.y1 : element.y2;
             double z = (corner & 4) == 0 ? element.z1 : element.z2;
-            Vec world = toWorld(element, new Vec(x, y, z));
+            Vec world = toWorld(element, new Vec(x, y, z)).sub(center);
             Vec view = Vec.worldToView(world, pitch, yaw);
             double depth = DISTANCE - view.z();
             if (depth <= 0.2) {

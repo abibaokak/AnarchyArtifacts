@@ -83,8 +83,9 @@ public final class PackGen {
                     yaw = 30.0;
                     pitch = 15.0;
                 }
+                // 0.62 — с запасом вписываем куб 16×16 (с выступами до 18) в кадр.
                 render = Renderer.render(new Renderer.ModelDefHolder(models.get(spec.id)),
-                        textures.get(spec.id), 600, yaw, pitch, 1.0);
+                        textures.get(spec.id), 600, yaw, pitch, 0.62);
             } else {
                 render = Previews.totem(totemSprite, 600);
             }
