@@ -1,0 +1,30 @@
+name: AnarchyArtifacts
+version: 1.0.0
+main: ru.anarchy.artifacts.AnarchyArtifactsPlugin
+api-version: '1.21'
+authors: [Welly]
+description: Уникальные сферы и талисманы с 3D-моделями и пассивными эффектами.
+website: https://panel.cloudblaze.org
+
+commands:
+  artifacts:
+    description: Управление сферами и талисманами.
+    usage: /artifacts help
+    aliases: [art, sphere, talisman]
+
+permissions:
+  anarchyartifacts.use:
+    description: Базовый доступ к команде /artifacts.
+    default: true
+  anarchyartifacts.admin:
+    description: Полный доступ к управлению артефактами.
+    default: op
+    children:
+      anarchyartifacts.give: true
+      anarchyartifacts.reload: true
+  anarchyartifacts.give:
+    description: Выдача сфер, талисманов и осколков.
+    default: op
+  anarchyartifacts.reload:
+    description: Перезагрузка конфигурации.
+    default: op

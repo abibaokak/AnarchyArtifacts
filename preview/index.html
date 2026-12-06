@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnarchyArtifacts — сферы и талисманы</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#12263f 0%,#05080f 55%,#020307 100%);color:#dbe7f3;font-family:'Segoe UI',system-ui,sans-serif;padding:36px 22px 64px}h1{font-size:42px;margin:0 0 8px;text-align:center;background:linear-gradient(90deg,#7fe7ff,#a78bfa,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}.lead{text-align:center;color:#7e93a8;margin:0 auto 34px;max-width:820px;line-height:1.55}h2{font-size:26px;margin:38px 0 18px;text-align:center;color:#f2f8ff}h2 span{color:#7fe7ff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;max-width:1480px;margin:0 auto}.card{background:linear-gradient(180deg,rgba(17,29,47,.95),rgba(5,8,15,.98));border:1px solid rgba(127,231,255,.16);border-radius:20px;padding:14px 16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:.2s}.card:hover{transform:translateY(-3px);border-color:rgba(127,231,255,.4)}.card img{width:100%;aspect-ratio:1;display:block;border-radius:14px;background:radial-gradient(circle at 50% 40%,#0c1a2c,#04070d)}.card h3{margin:12px 0 8px;font-size:19px;text-align:center}.eff{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.eff li{font-size:12px;padding:4px 9px;border-radius:999px;background:rgba(94,234,212,.12);color:#8ff5e0;border:1px solid rgba(94,234,212,.22)}.eff li.neg{background:rgba(255,138,155,.1);color:#ff9aa8;border-color:rgba(255,138,155,.25)}.desc{font-size:12.5px;line-height:1.5;color:#7e93a8;text-align:center;margin:8px 0 0;min-height:38px}.pill{display:inline-block;font-size:11px;color:#b9c9da;background:rgba(255,255,255,.06);border-radius:999px;padding:3px 9px;margin-top:8px}</style>
+</head>
+<body>
+<h1>AnarchyArtifacts</h1>
+<p class="lead">Восемь сфер и восемь талисманов с собственными 3D-моделями, пиксельными текстурами и пассивными эффектами. Сферы работают из инвентаря, талисманы — из руки или второй руки и сохраняют функцию тотема.</p>
+<h2><span>◆</span> Сферы</h2>
+<div class="grid">
+<article class="card">
+<img src="render_sphere_guardian.png" alt="Сфера Стража">
+<h3>Сфера Стража</h3>
+<ul class="eff">
+<li>+2 брони</li>
+<li>+2 сердца</li>
+<li class="neg">−10% скорости</li>
+</ul>
+<p class="desc">Древняя сфера, выкованная в недрах ледяной цитадели.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+<article class="card">
+<img src="render_sphere_emperor.png" alt="Сфера Императора">
+<h3>Сфера Императора</h3>
+<ul class="eff">
+<li>+3 урона</li>
+<li>+1 скорость атаки</li>
+<li class="neg">−1 брони</li>
+</ul>
+<p class="desc">Власть, отчеканенная в золоте и аметисте.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+<article class="card">
+<img src="render_sphere_seeker.png" alt="Сфера Искателя">
+<h3>Сфера Искателя</h3>
+<ul class="eff">
+<li>+20% скорости</li>
+<li>Ночное зрение в Энде</li>
+</ul>
+<p class="desc">Она всегда знает, где открывается следующий разлом.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+<article class="card">
+<img src="render_sphere_hunter.png" alt="Сфера Охотника">
+<h3>Сфера Охотника</h3>
+<ul class="eff">
+<li>+15% урона по мобам</li>
+<li>+10% дропа осколков</li>
+</ul>
+<p class="desc">Трофей каждого, кто рискнул охотиться на тварей Края.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+<article class="card">
+<img src="render_sphere_keeper.png" alt="Сфера Хранителя">
+<h3>Сфера Хранителя</h3>
+<ul class="eff">
+<li>+4 сердца</li>
+<li>Регенерация 1 HP / 4 с</li>
+<li class="neg">−2 урона</li>
+</ul>
+<p class="desc">Тепло последнего очага не даёт ей погаснуть.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+<article class="card">
+<img src="render_sphere_anarch.png" alt="Сфера Анарха">
+<h3>Сфера Анарха</h3>
+<ul class="eff">
+<li>+5 урона</li>
+<li>+25% скорости</li>
+<li class="neg">−4 сердца</li>
+</ul>
+<p class="desc">Осколок хаоса. Он не просит разрешения — он просто берёт.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+<article class="card">
+<img src="render_sphere_curator.png" alt="Сфера Куратора">
+<h3>Сфера Куратора</h3>
+<ul class="eff">
+<li>+2 брони</li>
+<li>+10% сопр. отбрасыванию</li>
+<li class="neg">−5% урона</li>
+</ul>
+<p class="desc">Она хранит порядок там, где даже время сбилось с пути.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+<article class="card">
+<img src="render_sphere_warden.png" alt="Сфера Вардена">
+<h3>Сфера Вардена</h3>
+<ul class="eff">
+<li>+3 урона</li>
+<li>+2 брони</li>
+<li class="neg">−2 сердца</li>
+</ul>
+<p class="desc">Эхо глубин, застывшее в форме тёмного кристалла.</p>
+<div style="text-align:center"><span class="pill">Рельефная сфера · держите в руке</span></div>
+</article>
+</div>
+<h2><span>✧</span> Талисманы</h2>
+<div class="grid">
+<article class="card">
+<img src="render_talisman_guardian.png" alt="Талисман Стража">
+<h3>Талисман Стража</h3>
+<ul class="eff">
+<li>+2 брони</li>
+<li>+2 сердца</li>
+<li class="neg">−10% скорости</li>
+</ul>
+<p class="desc">Оберег стража, который не покидал свой пост.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+<article class="card">
+<img src="render_talisman_emperor.png" alt="Талисман Императора">
+<h3>Талисман Императора</h3>
+<ul class="eff">
+<li>+3 урона</li>
+<li>+10% скорости атаки</li>
+<li class="neg">−1 брони</li>
+</ul>
+<p class="desc">Печать последнего императора, чьё имя стёрли из хроник.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+<article class="card">
+<img src="render_talisman_seeker.png" alt="Талисман Искателя">
+<h3>Талисман Искателя</h3>
+<ul class="eff">
+<li>+20% скорости</li>
+<li>Ночное зрение в Энде</li>
+</ul>
+<p class="desc">Компас, который указывает не на север, а на неизвестность.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+<article class="card">
+<img src="render_talisman_hunter.png" alt="Талисман Охотника">
+<h3>Талисман Охотника</h3>
+<ul class="eff">
+<li>+15% урона по мобам</li>
+<li>+10% дропа осколков</li>
+</ul>
+<p class="desc">Клык, вырванный у твари, которая охотилась первой.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+<article class="card">
+<img src="render_talisman_keeper.png" alt="Талисман Хранителя">
+<h3>Талисман Хранителя</h3>
+<ul class="eff">
+<li>+4 сердца</li>
+<li>Регенерация 1 HP / 4 с</li>
+<li class="neg">−2 урона</li>
+</ul>
+<p class="desc">Сердце дома, которое бьётся даже в пустоте.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+<article class="card">
+<img src="render_talisman_anarch.png" alt="Талисман Анарха">
+<h3>Талисман Анарха</h3>
+<ul class="eff">
+<li>+5 урона</li>
+<li>+25% скорости</li>
+<li class="neg">−4 сердца</li>
+</ul>
+<p class="desc">Последний довод тех, кто давно перестал слушать.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+<article class="card">
+<img src="render_talisman_curator.png" alt="Талисман Куратора">
+<h3>Талисман Куратора</h3>
+<ul class="eff">
+<li>+2 брони</li>
+<li>+10% сопр. отбрасыванию</li>
+<li class="neg">−5% урона</li>
+</ul>
+<p class="desc">Ключ от архива, в котором нет ни одной двери.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+<article class="card">
+<img src="render_talisman_warden.png" alt="Талисман Вардена">
+<h3>Талисман Вардена</h3>
+<ul class="eff">
+<li>+3 урона</li>
+<li>+2 брони</li>
+<li class="neg">−2 сердца</li>
+</ul>
+<p class="desc">Слепок с существа, которое слышит даже тишину.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+</div>
+<h2><span>✦</span> Материал</h2>
+<div class="grid">
+<article class="card">
+<img src="render_end_shard.png" alt="Осколок Энда">
+<h3>Осколок Энда</h3>
+<ul class="eff">
+<li>Материал для крафта</li>
+<li>и обмена</li>
+</ul>
+<p class="desc">Кристаллизованная энергия межпространственных разломов.</p>
+<div style="text-align:center"><span class="pill">Тотем бессмертия · сияние чар</span></div>
+</article>
+</div>
+<p class="lead" style="margin-top:38px">Модели сфер и текстуры нарисованы специально для этого набора. Талисманы в игре — ванильный тотем бессмертия с сиянием чар. Ресурспак: <b>AnarchyArtifacts-resourcepack.zip</b>, формат 75 (Paper 1.21.11).</p>
+</body>
+</html>

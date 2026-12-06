@@ -1,0 +1,696 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  AnarchyArtifacts — сферы и талисманы
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+#  ВАЖНО:
+#   • Сферы работают, пока предмет находится в руке или во второй руке (settings.sphere-trigger).
+#   • Талисманы — это тотемы бессмертия. Их эффекты работают, пока предмет
+#     находится в руке или во второй руке (settings.talisman-trigger).
+#   • Если активно несколько предметов одного типа, применяются только
+#     предметы с наибольшим priority. Лимит задаётся ниже.
+#   • Все проценты записываются как десятичная дробь: 0.10 = 10%.
+#   • 1 сердце = 2 HP. Поэтому +2 сердца = +4 HP.
+#
+#  Цвета и названия можно менять свободно — используется MiniMessage.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+config-version: 1
+
+settings:
+  # Как часто проверять инвентари игроков (в тиках). 10 тиков = 0.5 сек.
+  scan-interval-ticks: 10
+
+  # INVENTORY — любой слот инвентаря, HAND — рука/вторая рука, OFFHAND — только вторая рука
+  sphere-trigger: HAND
+  talisman-trigger: HAND
+
+  # 0 = без ограничений (все предметы одного типа суммируются)
+  max-active-spheres: 1
+  max-active-talismans: 1
+
+  end-shard:
+    enabled: true
+    material: PRISMARINE_SHARD
+    item-model: "anarchyartifacts:end_shard"
+    name: "<gradient:#C4B5FD:#7C3AED><bold>Осколок Энда</bold></gradient>"
+    lore:
+      - "<#A78BFA>Кристаллизованная энергия"
+      - "<#A78BFA>межпространственных разломов."
+      - ""
+      - "<#6D7C8C>Материал для крафта и обмена."
+    # Базовый шанс дропа с мобов Энда
+    base-drop-chance: 0.10
+    amount-min: 1
+    amount-max: 2
+    only-in-end: true
+    mobs: [ENDERMAN, SHULKER, ENDERMITE, ENDER_DRAGON]
+
+messages:
+  prefix: "<gradient:#7FE7FF:#38BDF8><bold>Артефакты</bold></gradient> <#16384A>›</#16384A> "
+  no-permission: "<#FF8A9B>✕</#FF8A9B> <#C7D7E5>Недостаточно прав.</#C7D7E5>"
+  player-not-found: "<#FF8A9B>✕</#FF8A9B> <#C7D7E5>Игрок не найден: <#FFFFFF>{player}</#FFFFFF></#C7D7E5>"
+  artifact-not-found: "<#FF8A9B>✕</#FF8A9B> <#C7D7E5>Артефакт не найден: <#FFFFFF>{id}</#FFFFFF></#C7D7E5>"
+  invalid-amount: "<#FF8A9B>✕</#FF8A9B> <#C7D7E5>Количество должно быть от 1 до 64.</#C7D7E5>"
+  inventory-full: "<#FFD166>!</#FFD166> <#C7D7E5>Инвентарь полон — предмет выброшен на землю.</#C7D7E5>"
+  given: "<#5EEAD4>●</#5EEAD4> <#C7D7E5>Выдан <#FFFFFF>{amount}x {artifact}</#FFFFFF> игроку <#7FE7FF>{player}</#7FE7FF>.</#C7D7E5>"
+  received: "<#5EEAD4>●</#5EEAD4> <#C7D7E5>Получено: <#FFFFFF>{amount}x {artifact}</#FFFFFF>.</#C7D7E5>"
+  reloaded: "<#5EEAD4>●</#5EEAD4> <#C7D7E5>Конфигурация перезагружена. Артефактов: <#7FE7FF>{count}</#7FE7FF>.</#C7D7E5>"
+  shard-given: "<#5EEAD4>●</#5EEAD4> <#C7D7E5>Выдано <#FFFFFF>{amount}x Осколок Энда</#FFFFFF> игроку <#7FE7FF>{player}</#7FE7FF>.</#C7D7E5>"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  СФЕРЫ
+# ═══════════════════════════════════════════════════════════════════════════════
+artifacts:
+
+  sphere_guardian:
+    enabled: true
+    type: SPHERE
+    priority: 80
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_guardian"
+    name: "<gradient:#E8FBFF:#2F80ED><bold>Сфера Стража</bold></gradient>"
+    lore:
+      - "<#16384A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#A7D8FF>Пассивные эффекты:"
+      - "<#5EEAD4>+2 брони"
+      - "<#5EEAD4>+2 сердца"
+      - "<#FF8A9B>-10% скорости"
+      - ""
+      - "<#6E8CA8>Древняя сфера, выкованная"
+      - "<#6E8CA8>в недрах ледяной цитадели."
+      - "<#16384A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 2
+      max-health-hearts: 2
+      movement-speed: -0.10
+      attack-damage: 0
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  sphere_emperor:
+    enabled: true
+    type: SPHERE
+    priority: 90
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_emperor"
+    name: "<gradient:#FFF3C4:#8E44AD><bold>Сфера Императора</bold></gradient>"
+    lore:
+      - "<#2D1B3D>━━━━━━━━━━━━━━━━━━━━"
+      - "<#F3D9A4>Пассивные эффекты:"
+      - "<#5EEAD4>+3 урона"
+      - "<#5EEAD4>+1 скорость атаки"
+      - "<#FF8A9B>-1 брони"
+      - ""
+      - "<#8C7A9E>Власть, отчеканенная"
+      - "<#8C7A9E>в золоте и аметисте."
+      - "<#2D1B3D>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: -1
+      max-health-hearts: 0
+      movement-speed: 0
+      attack-damage: 3
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 1.0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  sphere_seeker:
+    enabled: true
+    type: SPHERE
+    priority: 50
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_seeker"
+    name: "<gradient:#B9FFDA:#0B7A75><bold>Сфера Искателя</bold></gradient>"
+    lore:
+      - "<#0D2B2A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#A8E6CF>Пассивные эффекты:"
+      - "<#5EEAD4>+20% скорости"
+      - "<#5EEAD4>Ночное зрение в Энде"
+      - ""
+      - "<#7FA8A0>Она всегда знает,"
+      - "<#7FA8A0>где открывается следующий разлом."
+      - "<#0D2B2A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: RARE
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: 0
+      movement-speed: 0.20
+      attack-damage: 0
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: true
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  sphere_hunter:
+    enabled: true
+    type: SPHERE
+    priority: 60
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_hunter"
+    name: "<gradient:#FFE8A3:#2E7D32><bold>Сфера Охотника</bold></gradient>"
+    lore:
+      - "<#24321B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#D8E8B0>Пассивные эффекты:"
+      - "<#5EEAD4>+15% урона по мобам"
+      - "<#5EEAD4>+10% дропа Осколков Энда"
+      - ""
+      - "<#8FA87A>Трофей каждого, кто рискнул"
+      - "<#8FA87A>охотиться на тварей Края."
+      - "<#24321B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: RARE
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: 0
+      movement-speed: 0
+      attack-damage: 0
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0.15
+      end-shard-bonus: 0.10
+
+  sphere_keeper:
+    enabled: true
+    type: SPHERE
+    priority: 70
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_keeper"
+    name: "<gradient:#FFD6E0:#B03A5B><bold>Сфера Хранителя</bold></gradient>"
+    lore:
+      - "<#3A1622>━━━━━━━━━━━━━━━━━━━━"
+      - "<#F5C6D0>Пассивные эффекты:"
+      - "<#5EEAD4>+4 сердца"
+      - "<#5EEAD4>Медленная регенерация: 1 HP / 4 сек"
+      - "<#FF8A9B>-2 урона"
+      - ""
+      - "<#A87A86>Тепло последнего очага"
+      - "<#A87A86>не даёт ей погаснуть."
+      - "<#3A1622>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: 4
+      movement-speed: 0
+      attack-damage: -2
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 1.0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  sphere_anarch:
+    enabled: true
+    type: SPHERE
+    priority: 100
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_anarch"
+    name: "<gradient:#FF9AA2:#7A0C16><bold>Сфера Анарха</bold></gradient>"
+    lore:
+      - "<#2B080B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#FFC2C7>Пассивные эффекты:"
+      - "<#5EEAD4>+5 урона"
+      - "<#5EEAD4>+25% скорости"
+      - "<#FF8A9B>-4 сердца"
+      - ""
+      - "<#A85A62>Осколок хаоса. Он не просит"
+      - "<#A85A62>разрешения — он просто берёт."
+      - "<#2B080B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: -4
+      movement-speed: 0.25
+      attack-damage: 5
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  sphere_curator:
+    enabled: true
+    type: SPHERE
+    priority: 40
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_curator"
+    name: "<gradient:#E0D4FF:#3D2C8D><bold>Сфера Куратора</bold></gradient>"
+    lore:
+      - "<#1D1838>━━━━━━━━━━━━━━━━━━━━"
+      - "<#D6CCF2>Пассивные эффекты:"
+      - "<#5EEAD4>+2 брони"
+      - "<#5EEAD4>+10% сопротивления отбрасыванию"
+      - "<#FF8A9B>-5% урона"
+      - ""
+      - "<#8E82B0>Она хранит порядок там,"
+      - "<#8E82B0>где даже время сбилось с пути."
+      - "<#1D1838>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: RARE
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 2
+      max-health-hearts: 0
+      movement-speed: 0
+      attack-damage: 0
+      attack-damage-percent: -0.05
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0.10
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  sphere_warden:
+    enabled: true
+    type: SPHERE
+    priority: 95
+    material: PAPER
+    item-model: "anarchyartifacts:sphere_warden"
+    name: "<gradient:#B8FFF4:#053B36><bold>Сфера Вардена</bold></gradient>"
+    lore:
+      - "<#04211F>━━━━━━━━━━━━━━━━━━━━"
+      - "<#A8F5E8>Пассивные эффекты:"
+      - "<#5EEAD4>+3 урона"
+      - "<#5EEAD4>+2 брони"
+      - "<#FF8A9B>-2 сердца"
+      - ""
+      - "<#6FA89F>Эхо глубин, застывшее"
+      - "<#6FA89F>в форме тёмного кристалла."
+      - "<#04211F>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 2
+      max-health-hearts: -2
+      movement-speed: 0
+      attack-damage: 3
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  ТАЛИСМАНЫ (ТОТЕМЫ)
+#  item-model: "vanilla" — стандартная модель тотема бессмертия + сияние чар.
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  talisman_guardian:
+    enabled: true
+    type: TALISMAN
+    priority: 80
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#E8FBFF:#2F80ED><bold>Талисман Стража</bold></gradient>"
+    lore:
+      - "<#16384A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#A7D8FF>Пассивные эффекты:"
+      - "<#5EEAD4>+2 брони"
+      - "<#5EEAD4>+2 сердца"
+      - "<#FF8A9B>-10% скорости"
+      - ""
+      - "<#6E8CA8>Оберег стража, который"
+      - "<#6E8CA8>не покидал свой пост."
+      - "<#16384A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 2
+      max-health-hearts: 2
+      movement-speed: -0.10
+      attack-damage: 0
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  talisman_emperor:
+    enabled: true
+    type: TALISMAN
+    priority: 90
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#FFF3C4:#8E44AD><bold>Талисман Императора</bold></gradient>"
+    lore:
+      - "<#2D1B3D>━━━━━━━━━━━━━━━━━━━━"
+      - "<#F3D9A4>Пассивные эффекты:"
+      - "<#5EEAD4>+3 урона"
+      - "<#5EEAD4>+10% скорости атаки"
+      - "<#FF8A9B>-1 брони"
+      - ""
+      - "<#8C7A9E>Печать последнего императора,"
+      - "<#8C7A9E>чьё имя стёрли из хроник."
+      - "<#2D1B3D>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: -1
+      max-health-hearts: 0
+      movement-speed: 0
+      attack-damage: 3
+      attack-damage-percent: 0
+      attack-speed: 0.10
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  talisman_seeker:
+    enabled: true
+    type: TALISMAN
+    priority: 50
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#B9FFDA:#0B7A75><bold>Талисман Искателя</bold></gradient>"
+    lore:
+      - "<#0D2B2A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#A8E6CF>Пассивные эффекты:"
+      - "<#5EEAD4>+20% скорости"
+      - "<#5EEAD4>Ночное зрение в Энде"
+      - ""
+      - "<#7FA8A0>Компас, который указывает"
+      - "<#7FA8A0>не на север, а на неизвестность."
+      - "<#0D2B2A>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: RARE
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: 0
+      movement-speed: 0.20
+      attack-damage: 0
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: true
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  talisman_hunter:
+    enabled: true
+    type: TALISMAN
+    priority: 60
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#FFE8A3:#2E7D32><bold>Талисман Охотника</bold></gradient>"
+    lore:
+      - "<#24321B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#D8E8B0>Пассивные эффекты:"
+      - "<#5EEAD4>+15% урона по мобам"
+      - "<#5EEAD4>+10% дропа Осколков Энда"
+      - ""
+      - "<#8FA87A>Клык, вырванный у твари,"
+      - "<#8FA87A>которая охотилась первой."
+      - "<#24321B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: RARE
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: 0
+      movement-speed: 0
+      attack-damage: 0
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0.15
+      end-shard-bonus: 0.10
+
+  talisman_keeper:
+    enabled: true
+    type: TALISMAN
+    priority: 70
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#FFD6E0:#B03A5B><bold>Талисман Хранителя</bold></gradient>"
+    lore:
+      - "<#3A1622>━━━━━━━━━━━━━━━━━━━━"
+      - "<#F5C6D0>Пассивные эффекты:"
+      - "<#5EEAD4>+4 сердца"
+      - "<#5EEAD4>Медленная регенерация: 1 HP / 4 сек"
+      - "<#FF8A9B>-2 урона"
+      - ""
+      - "<#A87A86>Сердце дома, которое"
+      - "<#A87A86>бьётся даже в пустоте."
+      - "<#3A1622>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: 4
+      movement-speed: 0
+      attack-damage: -2
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 1.0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  talisman_anarch:
+    enabled: true
+    type: TALISMAN
+    priority: 100
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#FF9AA2:#7A0C16><bold>Талисман Анарха</bold></gradient>"
+    lore:
+      - "<#2B080B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#FFC2C7>Пассивные эффекты:"
+      - "<#5EEAD4>+5 урона"
+      - "<#5EEAD4>+25% скорости"
+      - "<#FF8A9B>-4 сердца"
+      - ""
+      - "<#A85A62>Последний довод тех,"
+      - "<#A85A62>кто давно перестал слушать."
+      - "<#2B080B>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 0
+      max-health-hearts: -4
+      movement-speed: 0.25
+      attack-damage: 5
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  talisman_curator:
+    enabled: true
+    type: TALISMAN
+    priority: 40
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#E0D4FF:#3D2C8D><bold>Талисман Куратора</bold></gradient>"
+    lore:
+      - "<#1D1838>━━━━━━━━━━━━━━━━━━━━"
+      - "<#D6CCF2>Пассивные эффекты:"
+      - "<#5EEAD4>+2 брони"
+      - "<#5EEAD4>+10% сопротивления отбрасыванию"
+      - "<#FF8A9B>-5% урона"
+      - ""
+      - "<#8E82B0>Ключ от архива,"
+      - "<#8E82B0>в котором нет ни одной двери."
+      - "<#1D1838>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: RARE
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 2
+      max-health-hearts: 0
+      movement-speed: 0
+      attack-damage: 0
+      attack-damage-percent: -0.05
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0.10
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
+
+  talisman_warden:
+    enabled: true
+    type: TALISMAN
+    priority: 95
+    material: TOTEM_OF_UNDYING
+    item-model: "vanilla"
+    name: "<gradient:#B8FFF4:#053B36><bold>Талисман Вардена</bold></gradient>"
+    lore:
+      - "<#04211F>━━━━━━━━━━━━━━━━━━━━"
+      - "<#A8F5E8>Пассивные эффекты:"
+      - "<#5EEAD4>+3 урона"
+      - "<#5EEAD4>+2 брони"
+      - "<#FF8A9B>-2 сердца"
+      - ""
+      - "<#6FA89F>Слепок с существа,"
+      - "<#6FA89F>которое слышит даже тишину."
+      - "<#04211F>━━━━━━━━━━━━━━━━━━━━"
+      - "<#4E6A7E>Держите в руке или во второй руке."
+      - "<#4E6A7E>Работает как тотем бессмертия."
+    rarity: EPIC
+    glow: true
+    unbreakable: true
+    fire-resistant: true
+    max-stack-size: 1
+    attributes:
+      armor: 2
+      max-health-hearts: -2
+      movement-speed: 0
+      attack-damage: 3
+      attack-damage-percent: 0
+      attack-speed: 0
+      attack-speed-flat: 0
+      knockback-resistance: 0
+    effects:
+      night-vision-in-end: false
+      regeneration-amount: 0
+      regeneration-interval-seconds: 4
+      damage-vs-mobs: 0
+      end-shard-bonus: 0
